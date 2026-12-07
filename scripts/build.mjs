@@ -29,11 +29,12 @@ async function buildInlinePanelHtml() {
     }),
   ]);
 
-  const bundledJs = jsResult.outputFiles[0]?.text ?? "";
+  const bundledJs = (jsResult.outputFiles[0]?.text ?? "").replace(/\r\n/g, "\n");
   const safeJs = bundledJs.replace(/<\/script>/gi, "<\\/script>");
-  const safeCss = styleCss.replace(/<\/style>/gi, "<\\/style>");
+  const safeCss = styleCss.replace(/\r\n/g, "\n").replace(/<\/style>/gi, "<\\/style>");
 
   const fullHtml = templateHtml
+    .replace(/\r\n/g, "\n")
     .replace("/* __CTXLATCH_CSS__ */", safeCss)
     .replace("/* __CTXLATCH_JS__ */", safeJs);
 

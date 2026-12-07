@@ -33,6 +33,7 @@ jobs:
             }
           '
       - run: npm ci
+      - run: npm run build
       - run: npm run typecheck
       - run: npm test
       - run: node dist/cli.mjs xray --workspace . --workspace-only --fail-on medium
