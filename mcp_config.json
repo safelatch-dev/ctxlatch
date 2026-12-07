@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "context": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/dist/mcp-server.mjs"
+      ],
+      "tools": {
+        "ctxlatch_xray": {
+          "eager": false
+        },
+        "ctxlatch_open": {
+          "eager": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ctxlatch",
+  "displayName": "CtxLatch",
+  "version": "0.1.0",
+  "description": "Turn-0 context budget X-Ray, zero-FP instruction-rot linter, reversible workspace profile switcher, and interactive side-pane switchboard across Antigravity, Claude Code, Cursor, and Codex.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "SafeLatch Contributors",
+    "url": "https://github.com/safelatch-dev"
+  },
+  "homepage": "https://github.com/safelatch-dev/ctxlatch#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/safelatch-dev/ctxlatch"
+  },
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "context",
+    "tokens",
+    "mcp",
+    "mcp-app",
+    "rules",
+    "linter",
+    "productivity"
+  ],
+  "suggestedPrompts": [
+    "Open the CtxLatch Context Switchboard side pane to inspect Turn-0 token costs and workspace profiles",
+    "Run a CtxLatch X-Ray on this workspace to find broken file links in AGENTS.md, rules, and skills",
+    "Analyze which MCP servers and always-on rules consume the most startup tokens and suggest a slimming plan"
+  ]
+}

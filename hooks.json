@@ -1,0 +1,11 @@
+{
+  "ctxlatch": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/hook.mjs session-start",
+        "timeout": 5
+      }
+    ]
+  }
+}

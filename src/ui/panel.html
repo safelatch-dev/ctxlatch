@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CtxLatch Switchboard</title>
+    <style>
+      /* __CTXLATCH_CSS__ */
+    </style>
+  </head>
+  <body>
+    <div id="app" class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot"></span>
+          <div>
+            <h1>CtxLatch</h1>
+            <p id="workspace-label" class="subtitle">Loading workspace context...</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-refresh" class="btn btn-ghost" title="Rescan workspace">Refresh</button>
+          <button id="btn-undo" class="btn btn-ghost" hidden title="Revert last workspace change">Undo</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast" hidden></div>
+
+      <section class="kpis">
+        <article class="kpi">
+          <span class="kpi-label">Turn-0 Tax</span>
+          <strong id="kpi-turn0" class="kpi-value">—</strong>
+          <span id="kpi-split" class="kpi-sub">MCP · Rules · Skills</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Reclaimable</span>
+          <strong id="kpi-reclaim" class="kpi-value accent-ok">—</strong>
+          <span id="kpi-deferred" class="kpi-sub">Progressive deferred</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">Health</span>
+          <strong id="kpi-grade" class="kpi-value">—</strong>
+          <span id="kpi-issues" class="kpi-sub">0 rot findings</span>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Workspace Profile Switchboard</h2>
+          <span class="badge">Workspace-only · SHA-256 backup</span>
+        </div>
+        <div id="profile-pills" class="pills"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Top Turn-0 Token Consumers</h2>
+          <div id="host-chips" class="chips"></div>
+        </div>
+        <div id="leaderboard" class="list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Rule-Rot &amp; Diet Findings</h2>
+          <div id="chat-actions" class="chat-actions" hidden>
+            <button id="btn-attach" class="btn btn-ghost btn-sm">Attach Report</button>
+            <button id="btn-ask-fix" class="btn btn-primary btn-sm">Ask Agent to Fix</button>
+          </div>
+        </div>
+        <div id="findings" class="list"></div>
+      </section>
+    </div>
+    <script>
+      /* __CTXLATCH_JS__ */
+    </script>
+  </body>
+</html>

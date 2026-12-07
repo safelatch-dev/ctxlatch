@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="CtxLatch Social Preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <style>
+      .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 62px; font-weight: 800; fill: #f8fafc; }
+      .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 27px; font-weight: 500; fill: #94a3b8; }
+      .pill { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 19px; font-weight: 600; fill: #e2e8f0; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 21px; }
+    </style>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="1120" cy="95" r="240" fill="#38bdf8" opacity="0.06"/>
+  <circle cx="180" cy="590" r="210" fill="#22c55e" opacity="0.06"/>
+
+  <!-- Logo mark -->
+  <g transform="translate(84, 86)">
+    <rect x="0" y="0" width="112" height="112" rx="26" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <circle cx="56" cy="56" r="32" fill="none" stroke="#334155" stroke-width="9"/>
+    <path d="M 32 76 A 32 32 0 1 1 84 68" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round"/>
+    <rect x="44" y="48" width="24" height="20" rx="5" fill="#e2e8f0"/>
+    <path d="M 49 48 V 41 A 7 7 0 0 1 63 41 V 48" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="56" cy="58" r="3" fill="#0f172a"/>
+  </g>
+
+  <text x="226" y="142" class="title">CtxLatch</text>
+  <text x="226" y="186" class="sub">Turn-0 Context Budget X-Ray, Rule-Rot Linter &amp; Profile Switchboard</text>
+
+  <!-- Feature pills -->
+  <g transform="translate(84, 240)">
+    <rect x="0" y="0" width="236" height="44" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="118" y="29" text-anchor="middle" class="pill">4+1 Coding Agents</text>
+
+    <rect x="254" y="0" width="246" height="44" rx="22" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="377" y="29" text-anchor="middle" class="pill">Zero Runtime Deps</text>
+
+    <rect x="518" y="0" width="248" height="44" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="642" y="29" text-anchor="middle" class="pill">ui:// MCP App Pane</text>
+
+    <rect x="784" y="0" width="248" height="44" rx="22" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="908" y="29" text-anchor="middle" class="pill">SHA-256 Undo Safe</text>
+  </g>
+
+  <!-- Terminal preview card -->
+  <g transform="translate(84, 320)">
+    <rect width="1112" height="248" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <circle cx="30" cy="28" r="6.5" fill="#ff5f56"/>
+    <circle cx="52" cy="28" r="6.5" fill="#ffbd2e"/>
+    <circle cx="74" cy="28" r="6.5" fill="#27c93f"/>
+    <text x="108" y="34" class="mono" fill="#8b949e">safelatch-dev/ctxlatch — offline · zero API keys · &lt;300ms</text>
+
+    <text x="32" y="84" class="mono" fill="#58a6ff">$ npx -y ctxlatch@0.1.0 xray</text>
+    <text x="32" y="122" class="mono" fill="#f59e0b">Turn-0 Startup Tax : 41,820 tokens  (MCP 32,900 | Rules 8,640 | Skills 280)</text>
+    <text x="32" y="158" class="mono" fill="#3fb950">Reclaimable Budget : -29,480 tokens/turn (-70%)  |  Health: 100/100 (Grade A)</text>
+    <text x="32" y="198" class="mono" fill="#e6edf3">Antigravity · Claude Code · Cursor · Codex · GitHub Actions SARIF 2.1.0</text>
+  </g>
+</svg>

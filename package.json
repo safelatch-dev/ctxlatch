@@ -1,0 +1,80 @@
+{
+  "name": "ctxlatch",
+  "version": "0.1.0",
+  "mcpName": "io.github.safelatch-dev/ctxlatch",
+  "description": "Turn-0 context budget X-Ray, zero-FP rule-rot linter, reversible workspace profile switcher, and interactive MCP App switchboard across Antigravity, Claude Code, Cursor, and Codex. Zero runtime dependencies.",
+  "type": "module",
+  "author": {
+    "name": "SafeLatch Contributors",
+    "url": "https://github.com/safelatch-dev"
+  },
+  "homepage": "https://github.com/safelatch-dev/ctxlatch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/safelatch-dev/ctxlatch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/safelatch-dev/ctxlatch/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "ctxlatch": "dist/cli.mjs",
+    "ctxlatch-mcp": "dist/mcp-server.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "files": [
+    "dist/",
+    "plugin.json",
+    "hooks.json",
+    "mcp_config.json",
+    "server.json",
+    "action.yml",
+    "rules/",
+    "assets/logo.svg",
+    "assets/demo.svg",
+    "assets/context-flow.svg",
+    "docs/",
+    "scripts/hook.mjs",
+    "scripts/install.mjs",
+    "README.md",
+    "README.zh-CN.md",
+    "COMPARISONS.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "bench": "npm run build && node scripts/ecosystem-bench.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "claude-code",
+    "cursor",
+    "codex",
+    "agents-md",
+    "mcp",
+    "mcp-app",
+    "mcp-server",
+    "context-budget",
+    "token-profiler",
+    "sarif",
+    "ctxlatch"
+  ],
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "zod": "^3.24.0"
+  }
+}
