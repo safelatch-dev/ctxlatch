@@ -11,4 +11,4 @@
 
 ## Reporting a Vulnerability
 
-Please report security issues privately via GitHub Security Advisories on `https://github.com/safelatch-dev/ctxlatch/security/advisories` rather than opening a public issue.
+Please report security issues privately via [GitHub Security Advisories](https://github.com/safelatch-dev/ctxlatch/security/advisories) rather than opening a public issue.
