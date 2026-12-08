@@ -1,0 +1,12 @@
+name: Feature Request
+description: Suggest a new diagnostic rule, host adapter, or switchboard improvement
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature summary
+      description: What context-hygiene or workflow problem does this solve?
+    validations:
+      required: true

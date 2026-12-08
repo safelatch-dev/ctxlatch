@@ -24,9 +24,13 @@ function fmt(n: number): string {
 
 function toFileUri(filePath: string): string {
   const norm = filePath.replace(/\\/g, "/");
-  if (/^[A-Za-z]:\//.test(norm)) return `file:///${encodeURI(norm)}`;
-  if (norm.startsWith("/")) return `file://${encodeURI(norm)}`;
-  return `file:///${encodeURI(norm)}`;
+  const encoded = norm
+    .split("/")
+    .map((seg, idx) => (idx === 0 && /^[A-Za-z]:$/.test(seg) ? seg : encodeURIComponent(seg)))
+    .join("/");
+  if (/^[A-Za-z]:\//.test(norm)) return `file:///${encoded}`;
+  if (norm.startsWith("/")) return `file://${encoded}`;
+  return `file:///${encoded}`;
 }
 
 function showToast(msg: string) {
@@ -41,16 +45,28 @@ function setBusy(next: boolean) {
   el<HTMLButtonElement>("btn-undo").disabled = next;
 }
 
+type RequestCapableApp = App & {
+  request?: (
+    req: { method: string; params?: Record<string, unknown> },
+    schema: z.ZodTypeAny,
+  ) => Promise<unknown>;
+};
+
 async function openFileInHost(filePath: string) {
   if (!filePath || filePath === ".") return;
   try {
-    await app.request(
-      {
-        method: "com.google.antigravity/toggle-aux-pane",
-        params: { tabType: "fileView", uri: toFileUri(filePath) },
-      },
-      z.object({ isError: z.boolean().optional() }).passthrough(),
-    );
+    const reqApp = app as RequestCapableApp;
+    if (typeof reqApp.request === "function") {
+      await reqApp.request(
+        {
+          method: "com.google.antigravity/toggle-aux-pane",
+          params: { tabType: "fileView", uri: toFileUri(filePath) },
+        },
+        z.object({ isError: z.boolean().optional() }).passthrough(),
+      );
+      return;
+    }
+    showToast(`File: ${filePath}`);
   } catch {
     showToast(`File: ${filePath}`);
   }

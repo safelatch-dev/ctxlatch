@@ -183,6 +183,18 @@ export function undoBackup(params: {
   }
 
   for (const f of target.files) {
+    if (fs.existsSync(f.absPath) && fs.lstatSync(f.absPath).isDirectory()) {
+      return {
+        ok: false,
+        backupId: target.id,
+        restoredFiles: [],
+        removedNewFiles: [],
+        error: `Target path ${f.relPath} is now a directory; refusing to overwrite during undo.`,
+      };
+    }
+  }
+
+  for (const f of target.files) {
     if (f.existed) {
       restoredFiles.push(f.relPath);
       if (!dryRun) {

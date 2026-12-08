@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a bug, false positive, or host config discovery issue in CtxLatch
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug, false positive rule finding, or profile/UI issue.
+    validations:
+      required: true
+  - type: input
+    id: os_node
+    attributes:
+      label: OS, Host & Node.js version
+      placeholder: "e.g., Windows 11 / Antigravity + Claude Code / Node v22.15.0"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps / sanitized config snippet
+      description: Paste the command and minimal config snippet (never include real secrets).

@@ -51,9 +51,11 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.ui.json --noEmit",
     "test": "node scripts/test.mjs",
-    "bench": "npm run build && node scripts/ecosystem-bench.mjs"
+    "bench": "npm run build && node scripts/ecosystem-bench.mjs",
+    "bench:hook": "npm run build && node scripts/bench-hook.mjs",
+    "bench:stress": "npm run build && node scripts/stress-benchmark.mjs"
   },
   "keywords": [
     "antigravity",

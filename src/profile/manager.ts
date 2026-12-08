@@ -42,8 +42,15 @@ export interface SlimResult {
 
 function isInsideWorkspace(workspaceRoot: string, targetPath: string): boolean {
   const ws = normalizePosix(realpathSafe(workspaceRoot)).toLowerCase();
-  const abs = normalizePosix(path.resolve(targetPath)).toLowerCase();
-  return abs === ws || abs.startsWith(ws.endsWith("/") ? ws : `${ws}/`);
+  const wsPrefix = ws.endsWith("/") ? ws : `${ws}/`;
+  const resolvedLexical = normalizePosix(path.resolve(targetPath)).toLowerCase();
+  if (resolvedLexical !== ws && !resolvedLexical.startsWith(wsPrefix)) return false;
+
+  // Also resolve symlinks on existing files or parent directory to block symlink-escape writes
+  const realTarget = fs.existsSync(targetPath)
+    ? normalizePosix(realpathSafe(targetPath)).toLowerCase()
+    : normalizePosix(path.join(realpathSafe(path.dirname(targetPath)), path.basename(targetPath))).toLowerCase();
+  return realTarget === ws || realTarget.startsWith(wsPrefix);
 }
 
 function matchesServerPattern(serverKey: string, patterns: string[]): boolean {

@@ -1851,6 +1851,17 @@ function undoBackup(params) {
     verifiedBlobs.set(f.absPath, buf);
   }
   for (const f of target.files) {
+    if (fs5.existsSync(f.absPath) && fs5.lstatSync(f.absPath).isDirectory()) {
+      return {
+        ok: false,
+        backupId: target.id,
+        restoredFiles: [],
+        removedNewFiles: [],
+        error: `Target path ${f.relPath} is now a directory; refusing to overwrite during undo.`
+      };
+    }
+  }
+  for (const f of target.files) {
     if (f.existed) {
       restoredFiles.push(f.relPath);
       if (!dryRun) {
@@ -1885,8 +1896,11 @@ import fs6 from "node:fs";
 import path6 from "node:path";
 function isInsideWorkspace(workspaceRoot, targetPath) {
   const ws = normalizePosix(realpathSafe(workspaceRoot)).toLowerCase();
-  const abs = normalizePosix(path6.resolve(targetPath)).toLowerCase();
-  return abs === ws || abs.startsWith(ws.endsWith("/") ? ws : `${ws}/`);
+  const wsPrefix = ws.endsWith("/") ? ws : `${ws}/`;
+  const resolvedLexical = normalizePosix(path6.resolve(targetPath)).toLowerCase();
+  if (resolvedLexical !== ws && !resolvedLexical.startsWith(wsPrefix)) return false;
+  const realTarget = fs6.existsSync(targetPath) ? normalizePosix(realpathSafe(targetPath)).toLowerCase() : normalizePosix(path6.join(realpathSafe(path6.dirname(targetPath)), path6.basename(targetPath))).toLowerCase();
+  return realTarget === ws || realTarget.startsWith(wsPrefix);
 }
 function matchesServerPattern(serverKey, patterns) {
   const lower = serverKey.toLowerCase();
