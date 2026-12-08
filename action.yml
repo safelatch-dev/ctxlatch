@@ -1,5 +1,5 @@
 name: "CtxLatch Context Budget & Rule-Rot Check"
-description: "Turn-0 context budget X-Ray and zero-FP rule/skill dead-link linter across Antigravity, Claude Code, Cursor, and Codex with SARIF 2.1.0 output."
+description: "Turn-0 context budget X-Ray & zero-FP rule/skill dead-link linter (Antigravity, Claude Code, Cursor, Codex) + SARIF."
 branding:
   icon: "sliders"
   color: "blue"
